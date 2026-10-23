@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Caches: parsed text, chunks, embeddings, FAISS indices, generated QA.
+# Regenerable, and the embedding cache can reach gigabytes.
+data/cache/
+
+# Keep results/ tracked but not the bulky per-query dumps.
+results/*.faiss
+
+.pytest_cache/
+.DS_Store

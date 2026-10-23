@@ -1,0 +1,1416 @@
+{
+  "run_config": {
+    "n_docs": 12,
+    "doc_seed": 42,
+    "parser": "docling",
+    "n_qa_per_config": 120,
+    "qa_seed": 7,
+    "qa_model": "gpt-4o-mini",
+    "qa_provider": "openai",
+    "k_values": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "primary_k": 5,
+    "top_k_retrieve": 10,
+    "embedding_models": [
+      "mock",
+      "mock2"
+    ]
+  },
+  "chunking_configs": [
+    {
+      "name": "fixed_256_50",
+      "strategy": "fixed_size",
+      "chunk_size": 256,
+      "overlap": 50,
+      "breakpoint_percentile": 90.0
+    },
+    {
+      "name": "fixed_512_100",
+      "strategy": "fixed_size",
+      "chunk_size": 512,
+      "overlap": 100,
+      "breakpoint_percentile": 90.0
+    },
+    {
+      "name": "sentence_512",
+      "strategy": "sentence",
+      "chunk_size": 512,
+      "overlap": 0,
+      "breakpoint_percentile": 90.0
+    },
+    {
+      "name": "semantic_p90",
+      "strategy": "semantic",
+      "chunk_size": 512,
+      "overlap": 0,
+      "breakpoint_percentile": 90.0
+    }
+  ],
+  "documents": [
+    {
+      "sha1": "c5fc5890205fe5326d690fc017f7153fb09924e4",
+      "company": "Beazley plc",
+      "industry": "Financial Services"
+    },
+    {
+      "sha1": "3e5ccdb58faf901e75e31f154cb8330869ca5efa",
+      "company": "Structural Monitoring Systems Plc",
+      "industry": "Technology"
+    },
+    {
+      "sha1": "e2923f240db86d0096f462f6cb398339d3251b50",
+      "company": "Syndax Pharmaceuticals, Inc.",
+      "industry": "Healthcare"
+    },
+    {
+      "sha1": "31a60b930e0f1034afff6e2d1e406e7d9141b2a1",
+      "company": "Weis Markets, Inc.",
+      "industry": "Retail"
+    },
+    {
+      "sha1": "6529fba868216a923407fb0d4e15a811a8e89ebc",
+      "company": "Incitec Pivot Limited",
+      "industry": "Energy and Utilities"
+    },
+    {
+      "sha1": "c74139ce26a6f803725f5074a8a0f539abb99c09",
+      "company": "Poste Italiane",
+      "industry": "Transport & Logistics"
+    },
+    {
+      "sha1": "4d3e52b69b4b5366e54ce87cf641b01b1419bdee",
+      "company": "Incyte Corporation",
+      "industry": "Pharmaceuticals"
+    },
+    {
+      "sha1": "e7a45fed0d7ebfd13a524e7fcc443318bac654e2",
+      "company": "Duni Group",
+      "industry": "Food & Beverage"
+    },
+    {
+      "sha1": "ddd10e4612006205c4b1ba050a11648071e6e429",
+      "company": "Brave Bison Group plc",
+      "industry": "Media & Entertainment"
+    },
+    {
+      "sha1": "957f31e694198a1695d14aa512a972ab6f3c55b5",
+      "company": "Aptiv PLC",
+      "industry": "Automotive"
+    },
+    {
+      "sha1": "446545ae548543d8744f8d885ff75face3424ba4",
+      "company": "Liberty Broadband Corporation",
+      "industry": "Telecommunications"
+    },
+    {
+      "sha1": "da663e46fbf02ec8a90b3f3c1079ef4c9f7907e1",
+      "company": "Albany International Corp.",
+      "industry": "Aerospace & Defense"
+    }
+  ],
+  "n_experiments": 24,
+  "results": [
+    {
+      "chunking_config": "fixed_256_50",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock",
+      "retrieval_method": "bm25",
+      "n_chunks": 52442,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.713505291005291,
+        "map": 0.713505291005291,
+        "recall@1": 0.65,
+        "precision@1": 0.65,
+        "ndcg@1": 0.65,
+        "recall@3": 0.775,
+        "precision@3": 0.25833333333333336,
+        "ndcg@3": 0.7245018940773835,
+        "recall@5": 0.7833333333333333,
+        "precision@5": 0.15666666666666668,
+        "ndcg@5": 0.7277256674710048,
+        "recall@10": 0.8166666666666667,
+        "precision@10": 0.08166666666666668,
+        "ndcg@10": 0.7389488149977829
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 45.0,
+          "mrr": 0.5920987654320988,
+          "map": 0.5920987654320988,
+          "recall@5": 0.6888888888888889,
+          "precision@5": 0.13777777777777778,
+          "ndcg@5": 0.6120333683353739
+        },
+        "prose": {
+          "n_queries": 47.0,
+          "mrr": 0.9356636271529888,
+          "map": 0.9356636271529888,
+          "recall@5": 0.9787234042553191,
+          "precision@5": 0.19574468085106386,
+          "ndcg@5": 0.9445274310790293
+        },
+        "table": {
+          "n_queries": 28.0,
+          "mrr": 0.5357142857142857,
+          "map": 0.5357142857142857,
+          "recall@5": 0.6071428571428571,
+          "precision@5": 0.12142857142857144,
+          "ndcg@5": 0.549742473596942
+        }
+      },
+      "seconds": 6.269649499998195,
+      "notes": [
+        "BM25 is independent of the embedding model; this row duplicates the other embedding model's BM25 row."
+      ]
+    },
+    {
+      "chunking_config": "fixed_256_50",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock",
+      "retrieval_method": "vector",
+      "n_chunks": 52442,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.4974074074074074,
+        "map": 0.4974074074074074,
+        "recall@1": 0.43333333333333335,
+        "precision@1": 0.43333333333333335,
+        "ndcg@1": 0.43333333333333335,
+        "recall@3": 0.55,
+        "precision@3": 0.18333333333333332,
+        "ndcg@3": 0.5025774794642881,
+        "recall@5": 0.5666666666666667,
+        "precision@5": 0.11333333333333334,
+        "ndcg@5": 0.5097554220988446,
+        "recall@10": 0.625,
+        "precision@10": 0.0625,
+        "ndcg@10": 0.5279359958029919
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 45.0,
+          "mrr": 0.37074074074074076,
+          "map": 0.37074074074074076,
+          "recall@5": 0.4444444444444444,
+          "precision@5": 0.08888888888888889,
+          "ndcg@5": 0.3849659070841726
+        },
+        "prose": {
+          "n_queries": 47.0,
+          "mrr": 0.7111111111111111,
+          "map": 0.7111111111111111,
+          "recall@5": 0.7446808510638298,
+          "precision@5": 0.14893617021276595,
+          "ndcg@5": 0.7104848778875399
+        },
+        "table": {
+          "n_queries": 28.0,
+          "mrr": 0.34226190476190477,
+          "map": 0.34226190476190477,
+          "recall@5": 0.4642857142857143,
+          "precision@5": 0.09285714285714286,
+          "ndcg@5": 0.37337127044140084
+        }
+      },
+      "seconds": 4.963113707999582,
+      "notes": []
+    },
+    {
+      "chunking_config": "fixed_256_50",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock",
+      "retrieval_method": "hybrid",
+      "n_chunks": 52442,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.6482837301587302,
+        "map": 0.6482837301587302,
+        "recall@1": 0.5666666666666667,
+        "precision@1": 0.5666666666666667,
+        "ndcg@1": 0.5666666666666667,
+        "recall@3": 0.6916666666666667,
+        "precision@3": 0.23055555555555554,
+        "ndcg@3": 0.6433507233035746,
+        "recall@5": 0.7583333333333333,
+        "precision@5": 0.15166666666666667,
+        "ndcg@5": 0.6716972959181436,
+        "recall@10": 0.8,
+        "precision@10": 0.08000000000000002,
+        "ndcg@10": 0.6852589922254629
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 45.0,
+          "mrr": 0.529074074074074,
+          "map": 0.529074074074074,
+          "recall@5": 0.6666666666666666,
+          "precision@5": 0.13333333333333333,
+          "ndcg@5": 0.5572801821255317
+        },
+        "prose": {
+          "n_queries": 47.0,
+          "mrr": 0.863677811550152,
+          "map": 0.863677811550152,
+          "recall@5": 0.9574468085106383,
+          "precision@5": 0.19148936170212766,
+          "ndcg@5": 0.8845036540887041
+        },
+        "table": {
+          "n_queries": 28.0,
+          "mrr": 0.47831632653061223,
+          "map": 0.47831632653061223,
+          "recall@5": 0.5714285714285714,
+          "precision@5": 0.1142857142857143,
+          "ndcg@5": 0.49837127044140084
+        }
+      },
+      "seconds": 6.677241875004256,
+      "notes": []
+    },
+    {
+      "chunking_config": "fixed_256_50",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock2",
+      "retrieval_method": "bm25",
+      "n_chunks": 52442,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.713505291005291,
+        "map": 0.713505291005291,
+        "recall@1": 0.65,
+        "precision@1": 0.65,
+        "ndcg@1": 0.65,
+        "recall@3": 0.775,
+        "precision@3": 0.25833333333333336,
+        "ndcg@3": 0.7245018940773835,
+        "recall@5": 0.7833333333333333,
+        "precision@5": 0.15666666666666668,
+        "ndcg@5": 0.7277256674710048,
+        "recall@10": 0.8166666666666667,
+        "precision@10": 0.08166666666666668,
+        "ndcg@10": 0.7389488149977829
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 45.0,
+          "mrr": 0.5920987654320988,
+          "map": 0.5920987654320988,
+          "recall@5": 0.6888888888888889,
+          "precision@5": 0.13777777777777778,
+          "ndcg@5": 0.6120333683353739
+        },
+        "prose": {
+          "n_queries": 47.0,
+          "mrr": 0.9356636271529888,
+          "map": 0.9356636271529888,
+          "recall@5": 0.9787234042553191,
+          "precision@5": 0.19574468085106386,
+          "ndcg@5": 0.9445274310790293
+        },
+        "table": {
+          "n_queries": 28.0,
+          "mrr": 0.5357142857142857,
+          "map": 0.5357142857142857,
+          "recall@5": 0.6071428571428571,
+          "precision@5": 0.12142857142857144,
+          "ndcg@5": 0.549742473596942
+        }
+      },
+      "seconds": 6.54002733300149,
+      "notes": [
+        "BM25 is independent of the embedding model; this row duplicates the other embedding model's BM25 row."
+      ]
+    },
+    {
+      "chunking_config": "fixed_256_50",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock2",
+      "retrieval_method": "vector",
+      "n_chunks": 52442,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.4211309523809524,
+        "map": 0.4211309523809524,
+        "recall@1": 0.36666666666666664,
+        "precision@1": 0.36666666666666664,
+        "ndcg@1": 0.36666666666666664,
+        "recall@3": 0.4583333333333333,
+        "precision@3": 0.15277777777777776,
+        "ndcg@3": 0.42013756895833504,
+        "recall@5": 0.5,
+        "precision@5": 0.1,
+        "ndcg@5": 0.4373520296974122,
+        "recall@10": 0.5333333333333333,
+        "precision@10": 0.05333333333333334,
+        "ndcg@10": 0.44828485203151697
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 45.0,
+          "mrr": 0.28798941798941796,
+          "map": 0.28798941798941796,
+          "recall@5": 0.37777777777777777,
+          "precision@5": 0.07555555555555557,
+          "ndcg@5": 0.30745137613586515
+        },
+        "prose": {
+          "n_queries": 47.0,
+          "mrr": 0.6226950354609929,
+          "map": 0.6226950354609929,
+          "recall@5": 0.6808510638297872,
+          "precision@5": 0.13617021276595745,
+          "ndcg@5": 0.6360167927811569
+        },
+        "table": {
+          "n_queries": 28.0,
+          "mrr": 0.2967687074829932,
+          "map": 0.2967687074829932,
+          "recall@5": 0.39285714285714285,
+          "precision@5": 0.07857142857142858,
+          "ndcg@5": 0.3126479420307557
+        }
+      },
+      "seconds": 2.9896807079931023,
+      "notes": []
+    },
+    {
+      "chunking_config": "fixed_256_50",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock2",
+      "retrieval_method": "hybrid",
+      "n_chunks": 52442,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.612175925925926,
+        "map": 0.612175925925926,
+        "recall@1": 0.5166666666666667,
+        "precision@1": 0.5166666666666667,
+        "ndcg@1": 0.5166666666666667,
+        "recall@3": 0.6916666666666667,
+        "precision@3": 0.23055555555555554,
+        "ndcg@3": 0.6172596420238124,
+        "recall@5": 0.75,
+        "precision@5": 0.15,
+        "ndcg@5": 0.6412868474737891,
+        "recall@10": 0.8,
+        "precision@10": 0.08000000000000002,
+        "ndcg@10": 0.6579583583951183
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 45.0,
+          "mrr": 0.5069135802469136,
+          "map": 0.5069135802469136,
+          "recall@5": 0.6444444444444445,
+          "precision@5": 0.12888888888888891,
+          "ndcg@5": 0.5327150696258939
+        },
+        "prose": {
+          "n_queries": 47.0,
+          "mrr": 0.7861702127659576,
+          "map": 0.7861702127659576,
+          "recall@5": 0.9361702127659575,
+          "precision@5": 0.1872340425531915,
+          "ndcg@5": 0.8185569815567069
+        },
+        "table": {
+          "n_queries": 28.0,
+          "mrr": 0.48928571428571427,
+          "map": 0.48928571428571427,
+          "recall@5": 0.6071428571428571,
+          "precision@5": 0.12142857142857144,
+          "ndcg@5": 0.5182166225187229
+        }
+      },
+      "seconds": 6.647012041998096,
+      "notes": []
+    },
+    {
+      "chunking_config": "fixed_512_100",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock",
+      "retrieval_method": "bm25",
+      "n_chunks": 26579,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.7035714285714286,
+        "map": 0.7035714285714286,
+        "recall@1": 0.625,
+        "precision@1": 0.625,
+        "ndcg@1": 0.625,
+        "recall@3": 0.7666666666666667,
+        "precision@3": 0.25555555555555554,
+        "ndcg@3": 0.7111084712500034,
+        "recall@5": 0.8,
+        "precision@5": 0.16000000000000003,
+        "ndcg@5": 0.7247339606718023,
+        "recall@10": 0.8333333333333334,
+        "precision@10": 0.08333333333333333,
+        "ndcg@10": 0.7354761675577847
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 41.0,
+          "mrr": 0.7076074332171893,
+          "map": 0.7076074332171893,
+          "recall@5": 0.8048780487804879,
+          "precision@5": 0.16097560975609757,
+          "ndcg@5": 0.7247867092561496
+        },
+        "prose": {
+          "n_queries": 41.0,
+          "mrr": 0.875609756097561,
+          "map": 0.875609756097561,
+          "recall@5": 0.975609756097561,
+          "precision@5": 0.1951219512195122,
+          "ndcg@5": 0.9006915703006432
+        },
+        "table": {
+          "n_queries": 38.0,
+          "mrr": 0.5135964912280702,
+          "map": 0.5135964912280702,
+          "recall@5": 0.6052631578947368,
+          "precision@5": 0.12105263157894738,
+          "ndcg@5": 0.534828047862836
+        }
+      },
+      "seconds": 5.002557041996624,
+      "notes": [
+        "BM25 is independent of the embedding model; this row duplicates the other embedding model's BM25 row."
+      ]
+    },
+    {
+      "chunking_config": "fixed_512_100",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock",
+      "retrieval_method": "vector",
+      "n_chunks": 26579,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.36555224867724867,
+        "map": 0.36555224867724867,
+        "recall@1": 0.2833333333333333,
+        "precision@1": 0.2833333333333333,
+        "ndcg@1": 0.2833333333333333,
+        "recall@3": 0.4166666666666667,
+        "precision@3": 0.13888888888888887,
+        "ndcg@3": 0.36527513791667005,
+        "recall@5": 0.4666666666666667,
+        "precision@5": 0.09333333333333334,
+        "ndcg@5": 0.3853481741257113,
+        "recall@10": 0.525,
+        "precision@10": 0.052500000000000005,
+        "ndcg@10": 0.4039270370274302
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 41.0,
+          "mrr": 0.41249516066589237,
+          "map": 0.41249516066589237,
+          "recall@5": 0.4878048780487805,
+          "precision@5": 0.0975609756097561,
+          "ndcg@5": 0.42145468458411983
+        },
+        "prose": {
+          "n_queries": 41.0,
+          "mrr": 0.4244870305845916,
+          "map": 0.4244870305845916,
+          "recall@5": 0.5609756097560976,
+          "precision@5": 0.11219512195121953,
+          "ndcg@5": 0.45416805969616286
+        },
+        "table": {
+          "n_queries": 38.0,
+          "mrr": 0.2513157894736842,
+          "map": 0.2513157894736842,
+          "recall@5": 0.34210526315789475,
+          "precision@5": 0.06842105263157895,
+          "ndcg@5": 0.2721381152524675
+        }
+      },
+      "seconds": 6.431886416001362,
+      "notes": []
+    },
+    {
+      "chunking_config": "fixed_512_100",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock",
+      "retrieval_method": "hybrid",
+      "n_chunks": 26579,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.6062996031746032,
+        "map": 0.6062996031746032,
+        "recall@1": 0.5166666666666667,
+        "precision@1": 0.5166666666666667,
+        "ndcg@1": 0.5166666666666667,
+        "recall@3": 0.65,
+        "precision@3": 0.21666666666666667,
+        "ndcg@3": 0.5953352274107169,
+        "recall@5": 0.7333333333333333,
+        "precision@5": 0.14666666666666667,
+        "ndcg@5": 0.6293989509652143,
+        "recall@10": 0.8083333333333333,
+        "precision@10": 0.08083333333333334,
+        "ndcg@10": 0.6548218935050181
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 41.0,
+          "mrr": 0.6315621370499419,
+          "map": 0.6315621370499419,
+          "recall@5": 0.7560975609756098,
+          "precision@5": 0.15121951219512195,
+          "ndcg@5": 0.6519049069958124
+        },
+        "prose": {
+          "n_queries": 41.0,
+          "mrr": 0.7116144018583044,
+          "map": 0.7116144018583044,
+          "recall@5": 0.8780487804878049,
+          "precision@5": 0.175609756097561,
+          "ndcg@5": 0.7479198584971105
+        },
+        "table": {
+          "n_queries": 38.0,
+          "mrr": 0.4654135338345865,
+          "map": 0.4654135338345865,
+          "recall@5": 0.5526315789473685,
+          "precision@5": 0.1105263157894737,
+          "ndcg@5": 0.4772383876477861
+        }
+      },
+      "seconds": 4.7708678750059335,
+      "notes": []
+    },
+    {
+      "chunking_config": "fixed_512_100",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock2",
+      "retrieval_method": "bm25",
+      "n_chunks": 26579,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.7035714285714286,
+        "map": 0.7035714285714286,
+        "recall@1": 0.625,
+        "precision@1": 0.625,
+        "ndcg@1": 0.625,
+        "recall@3": 0.7666666666666667,
+        "precision@3": 0.25555555555555554,
+        "ndcg@3": 0.7111084712500034,
+        "recall@5": 0.8,
+        "precision@5": 0.16000000000000003,
+        "ndcg@5": 0.7247339606718023,
+        "recall@10": 0.8333333333333334,
+        "precision@10": 0.08333333333333333,
+        "ndcg@10": 0.7354761675577847
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 41.0,
+          "mrr": 0.7076074332171893,
+          "map": 0.7076074332171893,
+          "recall@5": 0.8048780487804879,
+          "precision@5": 0.16097560975609757,
+          "ndcg@5": 0.7247867092561496
+        },
+        "prose": {
+          "n_queries": 41.0,
+          "mrr": 0.875609756097561,
+          "map": 0.875609756097561,
+          "recall@5": 0.975609756097561,
+          "precision@5": 0.1951219512195122,
+          "ndcg@5": 0.9006915703006432
+        },
+        "table": {
+          "n_queries": 38.0,
+          "mrr": 0.5135964912280702,
+          "map": 0.5135964912280702,
+          "recall@5": 0.6052631578947368,
+          "precision@5": 0.12105263157894738,
+          "ndcg@5": 0.534828047862836
+        }
+      },
+      "seconds": 4.728195458999835,
+      "notes": [
+        "BM25 is independent of the embedding model; this row duplicates the other embedding model's BM25 row."
+      ]
+    },
+    {
+      "chunking_config": "fixed_512_100",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock2",
+      "retrieval_method": "vector",
+      "n_chunks": 26579,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.2913293650793651,
+        "map": 0.2913293650793651,
+        "recall@1": 0.20833333333333334,
+        "precision@1": 0.20833333333333334,
+        "ndcg@1": 0.20833333333333334,
+        "recall@3": 0.35,
+        "precision@3": 0.11666666666666667,
+        "ndcg@3": 0.2911685607440503,
+        "recall@5": 0.4083333333333333,
+        "precision@5": 0.08166666666666668,
+        "ndcg@5": 0.3148305682703698,
+        "recall@10": 0.4583333333333333,
+        "precision@10": 0.04583333333333333,
+        "ndcg@10": 0.3318907925043974
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 41.0,
+          "mrr": 0.2780487804878049,
+          "map": 0.2780487804878049,
+          "recall@5": 0.4146341463414634,
+          "precision@5": 0.08292682926829269,
+          "ndcg@5": 0.3121323080184125
+        },
+        "prose": {
+          "n_queries": 41.0,
+          "mrr": 0.32909407665505225,
+          "map": 0.32909407665505225,
+          "recall@5": 0.4146341463414634,
+          "precision@5": 0.08292682926829269,
+          "ndcg@5": 0.34035111152095665
+        },
+        "table": {
+          "n_queries": 38.0,
+          "mrr": 0.2649122807017544,
+          "map": 0.2649122807017544,
+          "recall@5": 0.39473684210526316,
+          "precision@5": 0.07894736842105263,
+          "ndcg@5": 0.290206526087638
+        }
+      },
+      "seconds": 3.857600083007128,
+      "notes": []
+    },
+    {
+      "chunking_config": "fixed_512_100",
+      "chunking_strategy": "fixed_size",
+      "embedding_model": "mock2",
+      "retrieval_method": "hybrid",
+      "n_chunks": 26579,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.5961640211640212,
+        "map": 0.5961640211640212,
+        "recall@1": 0.5,
+        "precision@1": 0.5,
+        "ndcg@1": 0.5,
+        "recall@3": 0.6333333333333333,
+        "precision@3": 0.2111111111111111,
+        "ndcg@3": 0.5808507233035746,
+        "recall@5": 0.7166666666666667,
+        "precision@5": 0.14333333333333334,
+        "ndcg@5": 0.6152796447817289,
+        "recall@10": 0.8166666666666667,
+        "precision@10": 0.08166666666666668,
+        "ndcg@10": 0.6487496678729613
+      },
+      "content_breakdown": {
+        "mixed": {
+          "n_queries": 41.0,
+          "mrr": 0.6272938443670151,
+          "map": 0.6272938443670151,
+          "recall@5": 0.7560975609756098,
+          "precision@5": 0.15121951219512195,
+          "ndcg@5": 0.64745440371064
+        },
+        "prose": {
+          "n_queries": 41.0,
+          "mrr": 0.6588075880758808,
+          "map": 0.6588075880758808,
+          "recall@5": 0.8292682926829268,
+          "precision@5": 0.16585365853658537,
+          "ndcg@5": 0.6901376573647071
+        },
+        "table": {
+          "n_queries": 38.0,
+          "mrr": 0.4949874686716792,
+          "map": 0.4949874686716792,
+          "recall@5": 0.5526315789473685,
+          "precision@5": 0.1105263157894737,
+          "ndcg@5": 0.49979691762416434
+        }
+      },
+      "seconds": 4.840167041009408,
+      "notes": []
+    },
+    {
+      "chunking_config": "sentence_512",
+      "chunking_strategy": "sentence",
+      "embedding_model": "mock",
+      "retrieval_method": "bm25",
+      "n_chunks": 23714,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.7224074074074074,
+        "map": 0.7224074074074074,
+        "recall@1": 0.6416666666666667,
+        "precision@1": 0.6416666666666667,
+        "ndcg@1": 0.6416666666666667,
+        "recall@3": 0.8083333333333333,
+        "precision@3": 0.26944444444444443,
+        "ndcg@3": 0.7380929753571458,
+        "recall@5": 0.8333333333333334,
+        "precision@5": 0.16666666666666666,
+        "ndcg@5": 0.7484946913853234,
+        "recall@10": 0.8583333333333333,
+        "precision@10": 0.08583333333333334,
+        "ndcg@10": 0.7559207315323723
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 62.0,
+          "mrr": 0.8454301075268816,
+          "map": 0.8454301075268816,
+          "recall@5": 0.9193548387096774,
+          "precision@5": 0.18387096774193548,
+          "ndcg@5": 0.8642794407408174
+        },
+        "table": {
+          "n_queries": 58.0,
+          "mrr": 0.5909003831417624,
+          "map": 0.5909003831417624,
+          "recall@5": 0.7413793103448276,
+          "precision@5": 0.1482758620689655,
+          "ndcg@5": 0.6247247869018644
+        }
+      },
+      "seconds": 4.023389249996399,
+      "notes": [
+        "BM25 is independent of the embedding model; this row duplicates the other embedding model's BM25 row."
+      ]
+    },
+    {
+      "chunking_config": "sentence_512",
+      "chunking_strategy": "sentence",
+      "embedding_model": "mock",
+      "retrieval_method": "vector",
+      "n_chunks": 23714,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.4553571428571429,
+        "map": 0.4553571428571429,
+        "recall@1": 0.39166666666666666,
+        "precision@1": 0.39166666666666666,
+        "ndcg@1": 0.39166666666666666,
+        "recall@3": 0.525,
+        "precision@3": 0.175,
+        "ndcg@3": 0.4648798210119062,
+        "recall@5": 0.55,
+        "precision@5": 0.11000000000000001,
+        "ndcg@5": 0.47564673496374105,
+        "recall@10": 0.5833333333333334,
+        "precision@10": 0.058333333333333334,
+        "ndcg@10": 0.4866506539138478
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 62.0,
+          "mrr": 0.625,
+          "map": 0.625,
+          "recall@5": 0.6935483870967742,
+          "precision@5": 0.13870967741935483,
+          "ndcg@5": 0.6423139648191575
+        },
+        "table": {
+          "n_queries": 58.0,
+          "mrr": 0.27401477832512317,
+          "map": 0.27401477832512317,
+          "recall@5": 0.39655172413793105,
+          "precision@5": 0.07931034482758621,
+          "ndcg@5": 0.2974852133941579
+        }
+      },
+      "seconds": 7.589575166988652,
+      "notes": []
+    },
+    {
+      "chunking_config": "sentence_512",
+      "chunking_strategy": "sentence",
+      "embedding_model": "mock",
+      "retrieval_method": "hybrid",
+      "n_chunks": 23714,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.647612433862434,
+        "map": 0.647612433862434,
+        "recall@1": 0.5666666666666667,
+        "precision@1": 0.5666666666666667,
+        "ndcg@1": 0.5666666666666667,
+        "recall@3": 0.675,
+        "precision@3": 0.225,
+        "ndcg@3": 0.6317441461309549,
+        "recall@5": 0.7583333333333333,
+        "precision@5": 0.15166666666666667,
+        "ndcg@5": 0.6669034634564234,
+        "recall@10": 0.8333333333333334,
+        "precision@10": 0.08333333333333333,
+        "ndcg@10": 0.6920989231592084
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 62.0,
+          "mrr": 0.7452252944188429,
+          "map": 0.7452252944188429,
+          "recall@5": 0.8225806451612904,
+          "precision@5": 0.16451612903225807,
+          "ndcg@5": 0.7543858860914058
+        },
+        "table": {
+          "n_queries": 58.0,
+          "mrr": 0.5432676518883416,
+          "map": 0.5432676518883416,
+          "recall@5": 0.6896551724137931,
+          "precision@5": 0.13793103448275862,
+          "ndcg@5": 0.5733877702948904
+        }
+      },
+      "seconds": 3.8625171669991687,
+      "notes": []
+    },
+    {
+      "chunking_config": "sentence_512",
+      "chunking_strategy": "sentence",
+      "embedding_model": "mock2",
+      "retrieval_method": "bm25",
+      "n_chunks": 23714,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.7224074074074074,
+        "map": 0.7224074074074074,
+        "recall@1": 0.6416666666666667,
+        "precision@1": 0.6416666666666667,
+        "ndcg@1": 0.6416666666666667,
+        "recall@3": 0.8083333333333333,
+        "precision@3": 0.26944444444444443,
+        "ndcg@3": 0.7380929753571458,
+        "recall@5": 0.8333333333333334,
+        "precision@5": 0.16666666666666666,
+        "ndcg@5": 0.7484946913853234,
+        "recall@10": 0.8583333333333333,
+        "precision@10": 0.08583333333333334,
+        "ndcg@10": 0.7559207315323723
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 62.0,
+          "mrr": 0.8454301075268816,
+          "map": 0.8454301075268816,
+          "recall@5": 0.9193548387096774,
+          "precision@5": 0.18387096774193548,
+          "ndcg@5": 0.8642794407408174
+        },
+        "table": {
+          "n_queries": 58.0,
+          "mrr": 0.5909003831417624,
+          "map": 0.5909003831417624,
+          "recall@5": 0.7413793103448276,
+          "precision@5": 0.1482758620689655,
+          "ndcg@5": 0.6247247869018644
+        }
+      },
+      "seconds": 4.325206082998193,
+      "notes": [
+        "BM25 is independent of the embedding model; this row duplicates the other embedding model's BM25 row."
+      ]
+    },
+    {
+      "chunking_config": "sentence_512",
+      "chunking_strategy": "sentence",
+      "embedding_model": "mock2",
+      "retrieval_method": "vector",
+      "n_chunks": 23714,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.3555886243386243,
+        "map": 0.3555886243386243,
+        "recall@1": 0.2833333333333333,
+        "precision@1": 0.2833333333333333,
+        "ndcg@1": 0.2833333333333333,
+        "recall@3": 0.4166666666666667,
+        "precision@3": 0.13888888888888887,
+        "ndcg@3": 0.3609108127976215,
+        "recall@5": 0.45,
+        "precision@5": 0.09000000000000001,
+        "ndcg@5": 0.37453630221942036,
+        "recall@10": 0.5,
+        "precision@10": 0.05,
+        "ndcg@10": 0.3904576780193761
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 62.0,
+          "mrr": 0.4472414234511009,
+          "map": 0.4472414234511009,
+          "recall@5": 0.532258064516129,
+          "precision@5": 0.10645161290322581,
+          "ndcg@5": 0.46316540450809895
+        },
+        "table": {
+          "n_queries": 58.0,
+          "mrr": 0.2576149425287356,
+          "map": 0.2576149425287356,
+          "recall@5": 0.3620689655172414,
+          "precision@5": 0.07241379310344828,
+          "ndcg@5": 0.2797948480487639
+        }
+      },
+      "seconds": 5.535637916997075,
+      "notes": []
+    },
+    {
+      "chunking_config": "sentence_512",
+      "chunking_strategy": "sentence",
+      "embedding_model": "mock2",
+      "retrieval_method": "hybrid",
+      "n_chunks": 23714,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.5978108465608466,
+        "map": 0.5978108465608466,
+        "recall@1": 0.48333333333333334,
+        "precision@1": 0.48333333333333334,
+        "ndcg@1": 0.48333333333333334,
+        "recall@3": 0.6666666666666666,
+        "precision@3": 0.2222222222222222,
+        "ndcg@3": 0.5913662191964322,
+        "recall@5": 0.7666666666666667,
+        "precision@5": 0.15333333333333335,
+        "ndcg@5": 0.6318774895381718,
+        "recall@10": 0.8333333333333334,
+        "precision@10": 0.08333333333333333,
+        "ndcg@10": 0.6549742099685505
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 62.0,
+          "mrr": 0.6898489503328212,
+          "map": 0.6898489503328212,
+          "recall@5": 0.8225806451612904,
+          "precision@5": 0.16451612903225807,
+          "ndcg@5": 0.7119140807798173
+        },
+        "table": {
+          "n_queries": 58.0,
+          "mrr": 0.4994252873563218,
+          "map": 0.4994252873563218,
+          "recall@5": 0.7068965517241379,
+          "precision@5": 0.1413793103448276,
+          "ndcg@5": 0.5463211333833093
+        }
+      },
+      "seconds": 3.828931874988484,
+      "notes": []
+    },
+    {
+      "chunking_config": "semantic_p90",
+      "chunking_strategy": "semantic",
+      "embedding_model": "mock",
+      "retrieval_method": "bm25",
+      "n_chunks": 36146,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.7625231481481481,
+        "map": 0.7625231481481481,
+        "recall@1": 0.7,
+        "precision@1": 0.7,
+        "ndcg@1": 0.7,
+        "recall@3": 0.8166666666666667,
+        "precision@3": 0.2722222222222222,
+        "ndcg@3": 0.7681530648511926,
+        "recall@5": 0.8583333333333333,
+        "precision@5": 0.1716666666666667,
+        "ndcg@5": 0.7850023276666127,
+        "recall@10": 0.875,
+        "precision@10": 0.0875,
+        "ndcg@10": 0.790139784937027
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 65.0,
+          "mrr": 0.8741025641025642,
+          "map": 0.8741025641025642,
+          "recall@5": 0.9538461538461539,
+          "precision@5": 0.19076923076923077,
+          "ndcg@5": 0.8938026374347208
+        },
+        "table": {
+          "n_queries": 55.0,
+          "mrr": 0.6306565656565656,
+          "map": 0.6306565656565656,
+          "recall@5": 0.7454545454545455,
+          "precision@5": 0.1490909090909091,
+          "ndcg@5": 0.6564201433952124
+        }
+      },
+      "seconds": 4.997807624997222,
+      "notes": [
+        "BM25 is independent of the embedding model; this row duplicates the other embedding model's BM25 row."
+      ]
+    },
+    {
+      "chunking_config": "semantic_p90",
+      "chunking_strategy": "semantic",
+      "embedding_model": "mock",
+      "retrieval_method": "vector",
+      "n_chunks": 36146,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.5850793650793651,
+        "map": 0.5850793650793651,
+        "recall@1": 0.55,
+        "precision@1": 0.55,
+        "ndcg@1": 0.55,
+        "recall@3": 0.6,
+        "precision@3": 0.2,
+        "ndcg@3": 0.5782732438392864,
+        "recall@5": 0.65,
+        "precision@5": 0.13,
+        "ndcg@5": 0.5983462800483277,
+        "recall@10": 0.675,
+        "precision@10": 0.06749999999999999,
+        "ndcg@10": 0.6065013246046547
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 65.0,
+          "mrr": 0.7478388278388278,
+          "map": 0.7478388278388278,
+          "recall@5": 0.8153846153846154,
+          "precision@5": 0.1630769230769231,
+          "ndcg@5": 0.7622678650605872
+        },
+        "table": {
+          "n_queries": 55.0,
+          "mrr": 0.39272727272727276,
+          "map": 0.39272727272727276,
+          "recall@5": 0.45454545454545453,
+          "precision@5": 0.09090909090909091,
+          "ndcg@5": 0.4046207704883847
+        }
+      },
+      "seconds": 5.816651415996603,
+      "notes": []
+    },
+    {
+      "chunking_config": "semantic_p90",
+      "chunking_strategy": "semantic",
+      "embedding_model": "mock",
+      "retrieval_method": "hybrid",
+      "n_chunks": 36146,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.7527314814814815,
+        "map": 0.7527314814814815,
+        "recall@1": 0.6916666666666667,
+        "precision@1": 0.6916666666666667,
+        "ndcg@1": 0.6916666666666667,
+        "recall@3": 0.7916666666666666,
+        "precision@3": 0.2638888888888889,
+        "ndcg@3": 0.7514863981845259,
+        "recall@5": 0.8416666666666667,
+        "precision@5": 0.16833333333333336,
+        "ndcg@5": 0.7726550281645385,
+        "recall@10": 0.8666666666666667,
+        "precision@10": 0.08666666666666667,
+        "ndcg@10": 0.7805408782402876
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 65.0,
+          "mrr": 0.8555555555555556,
+          "map": 0.8555555555555556,
+          "recall@5": 0.9384615384615385,
+          "precision@5": 0.1876923076923077,
+          "ndcg@5": 0.8751549558528096
+        },
+        "table": {
+          "n_queries": 55.0,
+          "mrr": 0.6312121212121212,
+          "map": 0.6312121212121212,
+          "recall@5": 0.7272727272727273,
+          "precision@5": 0.14545454545454545,
+          "ndcg@5": 0.651518749987491
+        }
+      },
+      "seconds": 5.173338084001443,
+      "notes": []
+    },
+    {
+      "chunking_config": "semantic_p90",
+      "chunking_strategy": "semantic",
+      "embedding_model": "mock2",
+      "retrieval_method": "bm25",
+      "n_chunks": 36146,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.7625231481481481,
+        "map": 0.7625231481481481,
+        "recall@1": 0.7,
+        "precision@1": 0.7,
+        "ndcg@1": 0.7,
+        "recall@3": 0.8166666666666667,
+        "precision@3": 0.2722222222222222,
+        "ndcg@3": 0.7681530648511926,
+        "recall@5": 0.8583333333333333,
+        "precision@5": 0.1716666666666667,
+        "ndcg@5": 0.7850023276666127,
+        "recall@10": 0.875,
+        "precision@10": 0.0875,
+        "ndcg@10": 0.790139784937027
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 65.0,
+          "mrr": 0.8741025641025642,
+          "map": 0.8741025641025642,
+          "recall@5": 0.9538461538461539,
+          "precision@5": 0.19076923076923077,
+          "ndcg@5": 0.8938026374347208
+        },
+        "table": {
+          "n_queries": 55.0,
+          "mrr": 0.6306565656565656,
+          "map": 0.6306565656565656,
+          "recall@5": 0.7454545454545455,
+          "precision@5": 0.1490909090909091,
+          "ndcg@5": 0.6564201433952124
+        }
+      },
+      "seconds": 5.13606891699601,
+      "notes": [
+        "BM25 is independent of the embedding model; this row duplicates the other embedding model's BM25 row."
+      ]
+    },
+    {
+      "chunking_config": "semantic_p90",
+      "chunking_strategy": "semantic",
+      "embedding_model": "mock2",
+      "retrieval_method": "vector",
+      "n_chunks": 36146,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.4977645502645503,
+        "map": 0.4977645502645503,
+        "recall@1": 0.44166666666666665,
+        "precision@1": 0.44166666666666665,
+        "ndcg@1": 0.44166666666666665,
+        "recall@3": 0.5166666666666667,
+        "precision@3": 0.1722222222222222,
+        "ndcg@3": 0.48789531690476384,
+        "recall@5": 0.5666666666666667,
+        "precision@5": 0.11333333333333334,
+        "ndcg@5": 0.5083335510374621,
+        "recall@10": 0.6333333333333333,
+        "precision@10": 0.06333333333333334,
+        "ndcg@10": 0.5297319033605179
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 65.0,
+          "mrr": 0.6476678876678877,
+          "map": 0.6476678876678877,
+          "recall@5": 0.7230769230769231,
+          "precision@5": 0.14461538461538462,
+          "ndcg@5": 0.659369706775381
+        },
+        "table": {
+          "n_queries": 55.0,
+          "mrr": 0.3206060606060606,
+          "map": 0.3206060606060606,
+          "recall@5": 0.38181818181818183,
+          "precision@5": 0.07636363636363637,
+          "ndcg@5": 0.3298362760744673
+        }
+      },
+      "seconds": 5.429134874997544,
+      "notes": []
+    },
+    {
+      "chunking_config": "semantic_p90",
+      "chunking_strategy": "semantic",
+      "embedding_model": "mock2",
+      "retrieval_method": "hybrid",
+      "n_chunks": 36146,
+      "n_queries": 120,
+      "metrics": {
+        "n_queries": 120.0,
+        "mrr": 0.7169675925925926,
+        "map": 0.7169675925925926,
+        "recall@1": 0.6416666666666667,
+        "precision@1": 0.6416666666666667,
+        "ndcg@1": 0.6416666666666667,
+        "recall@3": 0.7583333333333333,
+        "precision@3": 0.25277777777777777,
+        "ndcg@3": 0.7120018940773836,
+        "recall@5": 0.8333333333333334,
+        "precision@5": 0.16666666666666666,
+        "ndcg@5": 0.7439374380092311,
+        "recall@10": 0.8583333333333333,
+        "precision@10": 0.08583333333333334,
+        "ndcg@10": 0.7514837688322943
+      },
+      "content_breakdown": {
+        "prose": {
+          "n_queries": 65.0,
+          "mrr": 0.8208119658119658,
+          "map": 0.8208119658119658,
+          "recall@5": 0.9076923076923077,
+          "precision@5": 0.18153846153846154,
+          "ndcg@5": 0.8395641806487553
+        },
+        "table": {
+          "n_queries": 55.0,
+          "mrr": 0.5942424242424241,
+          "map": 0.5942424242424241,
+          "recall@5": 0.7454545454545455,
+          "precision@5": 0.1490909090909091,
+          "ndcg@5": 0.6309240148897931
+        }
+      },
+      "seconds": 5.3690954170015175,
+      "notes": []
+    }
+  ],
+  "diagnostics": {
+    "fixed_256_50": {
+      "n_chunks": 52442,
+      "n_qa": 120,
+      "lexical_overlap": {
+        "mean_overlap": 0.5443155291221569,
+        "median_overlap": 0.625,
+        "n": 120.0
+      },
+      "content_type_mix": {
+        "prose": 25353,
+        "table": 19047,
+        "mixed": 8042
+      }
+    },
+    "fixed_512_100": {
+      "n_chunks": 26579,
+      "n_qa": 120,
+      "lexical_overlap": {
+        "mean_overlap": 0.5820266408779919,
+        "median_overlap": 0.6666666666666666,
+        "n": 120.0
+      },
+      "content_type_mix": {
+        "prose": 10220,
+        "table": 10975,
+        "mixed": 5384
+      }
+    },
+    "sentence_512": {
+      "n_chunks": 23714,
+      "n_qa": 120,
+      "lexical_overlap": {
+        "mean_overlap": 0.6012125266455425,
+        "median_overlap": 0.6666666666666666,
+        "n": 120.0
+      },
+      "content_type_mix": {
+        "prose": 8358,
+        "table": 15356,
+        "mixed": 0
+      }
+    },
+    "semantic_p90": {
+      "n_chunks": 36146,
+      "n_qa": 120,
+      "lexical_overlap": {
+        "mean_overlap": 0.6145818474688863,
+        "median_overlap": 0.6956521739130435,
+        "n": 120.0
+      },
+      "content_type_mix": {
+        "prose": 18921,
+        "table": 17225,
+        "mixed": 0
+      }
+    }
+  },
+  "best": {
+    "chunking_config": "semantic_p90",
+    "chunking_strategy": "semantic",
+    "embedding_model": "mock",
+    "retrieval_method": "bm25",
+    "n_chunks": 36146,
+    "n_queries": 120,
+    "metrics": {
+      "n_queries": 120.0,
+      "mrr": 0.7625231481481481,
+      "map": 0.7625231481481481,
+      "recall@1": 0.7,
+      "precision@1": 0.7,
+      "ndcg@1": 0.7,
+      "recall@3": 0.8166666666666667,
+      "precision@3": 0.2722222222222222,
+      "ndcg@3": 0.7681530648511926,
+      "recall@5": 0.8583333333333333,
+      "precision@5": 0.1716666666666667,
+      "ndcg@5": 0.7850023276666127,
+      "recall@10": 0.875,
+      "precision@10": 0.0875,
+      "ndcg@10": 0.790139784937027
+    },
+    "content_breakdown": {
+      "prose": {
+        "n_queries": 65.0,
+        "mrr": 0.8741025641025642,
+        "map": 0.8741025641025642,
+        "recall@5": 0.9538461538461539,
+        "precision@5": 0.19076923076923077,
+        "ndcg@5": 0.8938026374347208
+      },
+      "table": {
+        "n_queries": 55.0,
+        "mrr": 0.6306565656565656,
+        "map": 0.6306565656565656,
+        "recall@5": 0.7454545454545455,
+        "precision@5": 0.1490909090909091,
+        "ndcg@5": 0.6564201433952124
+      }
+    },
+    "seconds": 4.997807624997222,
+    "notes": [
+      "BM25 is independent of the embedding model; this row duplicates the other embedding model's BM25 row."
+    ]
+  },
+  "metric_note": "MAP (0.7625) == MRR (0.7625) exactly: with one gold chunk per question, average precision reduces to the reciprocal rank. These are one measurement, not two."
+}

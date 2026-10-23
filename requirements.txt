@@ -1,0 +1,31 @@
+# Core
+numpy>=1.26
+pydantic>=2.0
+pydantic-settings>=2.0
+python-dotenv>=1.0
+rich>=13.0
+
+# PDF extraction (three libraries, compared in `run.py parsers`)
+pdfplumber>=0.11
+pypdf>=5.0            # NB: PyPDF2 is EOL/renamed; pypdf is the maintained line
+pymupdf>=1.24
+
+# Chunking / NLP
+nltk>=3.8             # sentence tokenisation (needs: nltk.download('punkt_tab'))
+
+# Embeddings + LLM
+openai>=1.40
+instructor>=1.0       # structured QA generation aligned to chunk ids
+tiktoken>=0.7         # token accounting for cost estimates
+
+# Retrieval
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+
+# Dataset
+kagglehub>=0.3
+
+# Optional
+# turbopuffer>=0.1    # cloud vector store (see store.TurbopufferStore)
+# litellm>=1.40       # multi-provider embedding switching
+# spacy>=3.7          # alternative sentence segmentation
