@@ -13,3 +13,6 @@ results/*.faiss
 
 .pytest_cache/
 .DS_Store
+*.pyc
+.coverage
+*.egg-info/

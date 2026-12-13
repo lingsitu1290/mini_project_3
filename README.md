@@ -42,6 +42,44 @@ Useful flags: `--n-docs`, `--n-qa`, `--chunking`, `--embedding-models`,
 
 ## Architecture
 
+![Architecture](docs/architecture.png)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+    subgraph ING["Ingestion"]
+        PDF[("100 annual reports<br/>PDF + Docling markdown")] --> PARSE["parsing<br/>pdfplumber · pypdf · pymupdf · docling"]
+        PARSE --> CHUNK["chunking<br/>fixed_256 · fixed_512 · sentence · semantic"]
+    end
+    subgraph EMB["Embedding"]
+        CHUNK --> EMBED["embedding<br/>text-embedding-3-small / large"]
+        EMBED --> CACHE[("content-addressed<br/>cache")]
+        EMBED --> FAISS[("FAISS IndexFlatIP")]
+    end
+    subgraph QA["Ground truth"]
+        CHUNK --> QAGEN["qagen<br/>Instructor + LLM"]
+        QAGEN --> GOLD[("QA pairs +<br/>gold chunk ids")]
+    end
+    subgraph RET["Retrieval"]
+        GOLD --> Q["questions"]
+        Q --> BM25["BM25"]
+        Q --> VEC["vector"]
+        FAISS --> VEC
+        BM25 --> RRF["hybrid (RRF, k=60)"]
+        VEC --> RRF
+    end
+    subgraph EVAL["Evaluation"]
+        BM25 & VEC & RRF --> MET["metrics<br/>Recall@K · P@K · MRR · MAP · NDCG"]
+        GOLD --> MET
+        MET --> REP["report<br/>leaderboard + best config"]
+    end
+    GRID{{"grid.py: 4 chunking × 2 embedding × 3 retrieval = 24 runs"}} -.->|"drives"| CHUNK & EMBED & RET
+```
+
+</details>
+
 ```
 Ingestion    PDFs ──> parser (pdfplumber | pypdf | pymupdf | docling)
                  └──> 4 chunking strategies ──> chunks + metadata + char spans
